@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Demo UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Banking System Demo</h1>
+    <div class="tabs">
+      <button onclick="showTab('open')">Mở tài khoản</button>
+      <button onclick="showTab('lock')">Khóa/Mở khóa tài khoản</button>
+      <button onclick="showTab('balance')">Xem số dư</button>
+      <button onclick="showTab('transfer')">Chuyển khoản</button>
+      <button onclick="showTab('history')">Lịch sử giao dịch</button>
+    </div>
+    <div id="open" class="tab-content">
+      <h2>Mở tài khoản</h2>
+      <form id="openAccountForm">
+        <input type="text" name="full_name" placeholder="Họ tên" required><br>
+        <input type="text" name="gender" placeholder="Giới tính" required><br>
+        <input type="text" name="phone" placeholder="Số điện thoại" required><br>
+        <input type="text" name="identity_number" placeholder="CMND/CCCD" required><br>
+        <input type="number" name="initial_balance" placeholder="Số dư ban đầu" min="0"><br>
+        <button type="submit">Mở tài khoản</button>
+      </form>
+      <div id="openAccountResult"></div>
+    </div>
+    <div id="lock" class="tab-content" style="display:none">
+      <h2>Khóa/Mở khóa tài khoản</h2>
+      <form id="lockAccountForm">
+        <input type="text" name="account_number" placeholder="Số tài khoản" required><br>
+        <select name="new_status">
+          <option value="locked">Khóa</option>
+          <option value="active">Mở khóa</option>
+        </select><br>
+        <button type="submit">Cập nhật trạng thái</button>
+      </form>
+      <div id="lockAccountResult"></div>
+    </div>
+    <div id="balance" class="tab-content" style="display:none">
+      <h2>Xem số dư</h2>
+      <form id="balanceForm">
+        <input type="text" name="stk" placeholder="Số tài khoản" required><br>
+        <button type="submit">Xem số dư</button>
+      </form>
+      <div id="balanceResult"></div>
+    </div>
+    <div id="transfer" class="tab-content" style="display:none">
+      <h2>Chuyển khoản nội bộ</h2>
+      <form id="transferForm">
+        <input type="text" name="from_stk" placeholder="Từ số tài khoản" required><br>
+        <input type="text" name="to_stk" placeholder="Đến số tài khoản" required><br>
+        <input type="number" name="amount" placeholder="Số tiền" min="1" required><br>
+        <input type="text" name="description" placeholder="Nội dung"><br>
+        <button type="submit">Chuyển khoản</button>
+      </form>
+      <div id="transferResult"></div>
+    </div>
+    <div id="history" class="tab-content" style="display:none">
+      <h2>Lịch sử giao dịch</h2>
+      <form id="historyForm">
+        <input type="text" name="stk" placeholder="Số tài khoản" required><br>
+        <button type="submit">Xem lịch sử</button>
+      </form>
+      <div id="historyResult"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
